@@ -184,6 +184,8 @@ That means the longer guard can be a good practical workaround.
 
 It does not mean DisplaySnooze caused the wake. It means DisplaySnooze was still around long enough to turn the displays off again.
 
+If you use a longer guard and want the screens to stay on again before the guard ends, press `Esc` to cancel the guard early.
+
 ## Example Long-Guard Test Result
 
 In one real 12-minute test, DisplaySnooze was run with a 10-minute guard:

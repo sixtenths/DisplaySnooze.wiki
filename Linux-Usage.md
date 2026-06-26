@@ -25,6 +25,8 @@ bash linux/displaysnooze 300
 bash linux/displaysnooze 600 5
 ```
 
+When running from a terminal, press `Esc` while DisplaySnooze is guarding to cancel early. `Ctrl+C` also stops the script.
+
 ## Supported Backends
 
 DisplaySnooze currently tries these backends:

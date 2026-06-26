@@ -42,6 +42,12 @@ That runs for 10 minutes and repeats every 5 seconds.
 
 The maximum guard window is 1800 seconds, which is 30 minutes.
 
+## What If I Want The Screen Back Before The Guard Ends?
+
+Press `Esc`.
+
+On Windows, DisplaySnooze checks for Escape while it is guarding and exits early. On Linux, Escape works when the script is running from a terminal; `Ctrl+C` also stops it.
+
 ## Does Linux Support Every Distro?
 
 The portable script should run on most distros, but display power support depends on the desktop session.

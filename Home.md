@@ -59,6 +59,7 @@ By default, it:
 - Stops after 3 minutes.
 - Leaves the PC awake.
 - Leaves apps running.
+- Lets you press `Esc` to stop the guard early.
 - Does not lock, log out, sleep, hibernate, shut down, or change power settings.
 - Does not install a service or add itself to startup.
 - Does not use the network.
