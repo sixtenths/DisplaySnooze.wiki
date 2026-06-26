@@ -166,6 +166,50 @@ How to read it:
 - If `IdleSeconds` drops near `0` when the screen wakes, Windows saw input. Suspect mouse movement, keyboard input, a controller, a USB receiver, Bluetooth, or virtual input software.
 - If `IdleSeconds` keeps increasing while the screen wakes, it was probably not input. Suspect display re-detection, GPU driver behavior, monitor input auto-detect, remote desktop/streaming software, or virtual display software.
 
+## If The Longer Guard Fixes The Symptom
+
+Try:
+
+```powershell
+.\DisplaySnooze.exe 600 5
+```
+
+If the displays stay off with this command, but woke back up with the default settings, the likely pattern is:
+
+1. Something wakes the displays after the default 180-second guard ends.
+2. A longer guard is still running when that wake happens.
+3. DisplaySnooze sends the monitor-off command again within the next interval.
+
+That means the longer guard can be a good practical workaround.
+
+It does not mean DisplaySnooze caused the wake. It means DisplaySnooze was still around long enough to turn the displays off again.
+
+## Example Long-Guard Test Result
+
+In one real 12-minute test, DisplaySnooze was run with a 10-minute guard:
+
+```powershell
+.\DisplaySnooze.exe 600 5
+```
+
+The idle log showed:
+
+- At 327.8 seconds, `IdleSeconds` dropped from about 327 seconds to under 1 second.
+- The guard was still active.
+- No other idle reset happened before the 12-minute logger finished.
+
+That means Windows saw input at about 5 minutes 28 seconds.
+
+If nobody touched the mouse or keyboard, the likely cause is a device or program generating input. Common suspects are:
+
+- A sensitive mouse sensor.
+- A wireless mouse or keyboard receiver.
+- A controller.
+- Bluetooth input.
+- Logitech G HUB, virtual HID devices, macro software, remote-control software, or other tools that create virtual keyboard/mouse devices.
+
+For that pattern, the longer guard can keep the room dark, but the root cause is still worth chasing if you want the wake to stop entirely.
+
 ## Case Study Pattern
 
 On one tested PC, the diagnostics showed:
