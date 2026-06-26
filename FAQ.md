@@ -35,10 +35,10 @@ See [Troubleshooting](Troubleshooting).
 Yes.
 
 ```powershell
-.\DisplaySnooze.exe 600 5
+.\DisplaySnooze.exe 900 5
 ```
 
-That runs for 10 minutes and repeats every 5 seconds.
+That runs for 15 minutes and repeats every 5 seconds.
 
 The maximum guard window is 1800 seconds, which is 30 minutes.
 

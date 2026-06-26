@@ -25,6 +25,8 @@ bash linux/displaysnooze 300
 bash linux/displaysnooze 600 5
 ```
 
+The default guard window is 600 seconds, or 10 minutes.
+
 When running from a terminal, press `Esc` while DisplaySnooze is guarding to cancel early. `Ctrl+C` also stops the script.
 
 ## Supported Backends

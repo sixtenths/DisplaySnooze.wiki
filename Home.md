@@ -17,13 +17,13 @@ If your screens turn off, then wake back up around 5 minutes later, and the same
 
 DisplaySnooze only sends the standard Windows monitor-off command. It does not schedule wake events, does not listen for input, does not use the network, and does not change power settings.
 
-The default Windows guard window is 180 seconds. If something wakes the display after 5 minutes, DisplaySnooze has already exited by then. As a workaround, try a longer guard window:
+The default Windows guard window is 600 seconds. That default was chosen because one real test showed a delayed input wake at about 5 minutes 28 seconds. DisplaySnooze now keeps guarding long enough to turn the displays back off after that kind of wake.
 
 ```powershell
-.\DisplaySnooze.exe 600 5
+.\DisplaySnooze.exe
 ```
 
-That keeps nudging the monitors off for 10 minutes, every 5 seconds. It can help with a delayed wake, but it does not fix the root cause.
+By default, that keeps nudging the monitors off for 10 minutes, every 4 seconds. It can help with a delayed wake, but it does not fix the root cause.
 
 Common causes include:
 
@@ -56,7 +56,7 @@ By default, it:
 
 - Turns the displays off immediately.
 - Repeats the display-off command every 4 seconds.
-- Stops after 3 minutes.
+- Stops after 10 minutes.
 - Leaves the PC awake.
 - Leaves apps running.
 - Lets you press `Esc` to stop the guard early.

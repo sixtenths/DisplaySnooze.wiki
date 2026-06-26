@@ -16,7 +16,7 @@ or run it from PowerShell:
 .\DisplaySnooze.exe
 ```
 
-By default it turns the displays off immediately, then repeats the monitor-off command every 4 seconds for 3 minutes.
+By default it turns the displays off immediately, then repeats the monitor-off command every 4 seconds for 10 minutes.
 
 Press `Esc` while DisplaySnooze is guarding to cancel early. This is useful if you use a long guard window and want the screens to stay on again before the guard ends.
 
@@ -35,7 +35,7 @@ Examples:
 
 `guard-seconds` controls how long DisplaySnooze keeps repeating the display-off command.
 
-- Default: `180`
+- Default: `600`
 - Minimum: `15`
 - Maximum: `1800`
 

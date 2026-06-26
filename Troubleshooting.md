@@ -8,14 +8,14 @@ Does the same thing happen when Windows turns the displays off by itself?
 
 If yes, the cause is probably not DisplaySnooze. DisplaySnooze only sends the standard Windows monitor-off command. It does not schedule wake events, listen for input, change power settings, or turn the displays back on.
 
-The default DisplaySnooze guard window is 180 seconds. If the screens wake after 5 minutes, the program has already exited.
+The default DisplaySnooze guard window is 600 seconds. If the screens wake after about 5 minutes, the default guard should still be active and should turn them back off again within a few seconds.
 
 For a step-by-step way to tell whether the wake came from input, system sleep, or display/GPU behavior, see [Diagnosing Display Wakeups](Diagnosing-Display-Wakeups).
 
-As a workaround, try a longer guard:
+If your system wakes the displays later than 10 minutes, try a longer guard:
 
 ```powershell
-.\DisplaySnooze.exe 600 5
+.\DisplaySnooze.exe 900 5
 ```
 
 That tells DisplaySnooze to keep asking the displays to turn off for 10 minutes, every 5 seconds.
@@ -60,7 +60,7 @@ Try these one at a time:
 - Disable wake timers in Windows power plan settings.
 - Close remote desktop, game streaming, or media apps.
 - Try another display cable or monitor input if the monitor is waking itself.
-- Run DisplaySnooze with a longer guard window, such as `600 5`.
+- Run DisplaySnooze with a longer guard window, such as `900 5`, if your system wakes the displays later than the 10-minute default.
 
 ## The EXE Does Nothing
 

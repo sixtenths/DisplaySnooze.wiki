@@ -14,10 +14,10 @@ If the displays wake after the guard window ends, something else caused the wake
 
 By default:
 
-- Guard window: 180 seconds
+- Guard window: 600 seconds
 - Repeat interval: 4 seconds
 
-So if the screens wake 5 minutes later, DisplaySnooze has already exited.
+So if the screens wake about 5 minutes later, DisplaySnooze should still be guarding and should turn them back off again within a few seconds.
 
 ## Step 1: Check Whether The PC Actually Woke From Sleep
 
@@ -141,7 +141,7 @@ public static class IdleProbe
 Add-Type $source
 
 "Time,IdleSeconds" | Set-Content -LiteralPath $log
-Start-Process -FilePath ".\DisplaySnooze.exe" -ArgumentList "180 4"
+Start-Process -FilePath ".\DisplaySnooze.exe"
 
 $stopAt = (Get-Date).AddMinutes($durationMinutes)
 while ((Get-Date) -lt $stopAt) {
@@ -166,27 +166,27 @@ How to read it:
 - If `IdleSeconds` drops near `0` when the screen wakes, Windows saw input. Suspect mouse movement, keyboard input, a controller, a USB receiver, Bluetooth, or virtual input software.
 - If `IdleSeconds` keeps increasing while the screen wakes, it was probably not input. Suspect display re-detection, GPU driver behavior, monitor input auto-detect, remote desktop/streaming software, or virtual display software.
 
-## If The Longer Guard Fixes The Symptom
+## If The Default Guard Fixes The Symptom
 
-Try:
+The default guard is 10 minutes:
 
 ```powershell
-.\DisplaySnooze.exe 600 5
+.\DisplaySnooze.exe
 ```
 
-If the displays stay off with this command, but woke back up with the default settings, the likely pattern is:
+If the displays briefly wake and then go dark again, the likely pattern is:
 
-1. Something wakes the displays after the default 180-second guard ends.
-2. A longer guard is still running when that wake happens.
+1. Something wakes the displays during the 10-minute guard window.
+2. DisplaySnooze is still running when that wake happens.
 3. DisplaySnooze sends the monitor-off command again within the next interval.
 
-That means the longer guard can be a good practical workaround.
+That means the default guard is doing its job.
 
 It does not mean DisplaySnooze caused the wake. It means DisplaySnooze was still around long enough to turn the displays off again.
 
-If you use a longer guard and want the screens to stay on again before the guard ends, press `Esc` to cancel the guard early.
+If you want the screens to stay on again before the guard ends, press `Esc` to cancel the guard early.
 
-## Example Long-Guard Test Result
+## Example 10-Minute Guard Test Result
 
 In one real 12-minute test, DisplaySnooze was run with a 10-minute guard:
 
@@ -210,7 +210,7 @@ If nobody touched the mouse or keyboard, the likely cause is a device or program
 - Bluetooth input.
 - Logitech G HUB, virtual HID devices, macro software, remote-control software, or other tools that create virtual keyboard/mouse devices.
 
-For that pattern, the longer guard can keep the room dark, but the root cause is still worth chasing if you want the wake to stop entirely.
+For that pattern, the 10-minute default guard can keep the room dark, but the root cause is still worth chasing if you want the wake to stop entirely.
 
 ## Case Study Pattern
 
@@ -228,10 +228,10 @@ That points away from DisplaySnooze and away from a scheduled wake timer.
 
 Best next tests for that pattern:
 
-1. Run DisplaySnooze with a longer guard:
+1. Run DisplaySnooze with the default 10-minute guard:
 
    ```powershell
-   .\DisplaySnooze.exe 600 5
+   .\DisplaySnooze.exe
    ```
 
 2. Turn the mouse upside down or power it off before the test.
