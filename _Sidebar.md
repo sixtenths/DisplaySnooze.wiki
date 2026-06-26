@@ -4,6 +4,7 @@
 - [Downloads and Releases](Downloads-and-Releases)
 - [Windows Usage](Windows-Usage)
 - [Linux Usage](Linux-Usage)
+- [Diagnosing Display Wakeups](Diagnosing-Display-Wakeups)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 

@@ -10,6 +10,8 @@ If yes, the cause is probably not DisplaySnooze. DisplaySnooze only sends the st
 
 The default DisplaySnooze guard window is 180 seconds. If the screens wake after 5 minutes, the program has already exited.
 
+For a step-by-step way to tell whether the wake came from input, system sleep, or display/GPU behavior, see [Diagnosing Display Wakeups](Diagnosing-Display-Wakeups).
+
 As a workaround, try a longer guard:
 
 ```powershell

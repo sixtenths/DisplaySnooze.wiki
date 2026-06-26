@@ -7,6 +7,7 @@ DisplaySnooze is a tiny utility for turning your displays off while leaving the 
 - [Downloads and releases](Downloads-and-Releases)
 - [Windows usage](Windows-Usage)
 - [Linux usage](Linux-Usage)
+- [Diagnosing display wakeups](Diagnosing-Display-Wakeups)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 
@@ -41,7 +42,7 @@ powercfg /waketimers
 powercfg -devicequery wake_armed
 ```
 
-For more detail, see [Troubleshooting](Troubleshooting).
+For more detail, see [Diagnosing Display Wakeups](Diagnosing-Display-Wakeups) and [Troubleshooting](Troubleshooting).
 
 ## What DisplaySnooze Does
 
